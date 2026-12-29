@@ -1,4 +1,4 @@
-/* All styles for trailermadegames.com: the dusk campsite, signpost, game cards, and footer. */
+/* All styles for trailermadegames.com: the dusk campsite, signpost, game cards, footer, and the Digsaster page. */
 :root {
   --ink: #3B2320;
   --cream: #FBEFD5;
@@ -100,6 +100,27 @@ footer h2 { margin: 4px 0 20px; font-size: 34px; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 24px; }
 .social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: var(--cream); color: var(--ink); border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; }
 .social a:hover { background: var(--gold); }
+
+.dig { background: #1E090A; color: var(--cream); }
+.dig header { padding-top: 10px; }
+.dig h1 { max-width: 1400px; margin: 10px auto 0; }
+.dig h1 img { width: 100%; }
+.dig-lead { padding-top: 30px; text-align: center; }
+.dig-lead p { max-width: 860px; margin: 0 auto; font: 500 clamp(21px, 2.2vw, 27px)/1.4 Fredoka, system-ui, sans-serif; text-wrap: balance; }
+.dig-lead .when { margin-top: 16px; color: var(--gold); font-weight: 600; }
+.dig main { padding-top: 64px; padding-bottom: 72px; }
+.dig main p { font-size: 19px; line-height: 1.6; font-weight: 500; text-wrap: pretty; }
+.dig figure { margin: 0; }
+.dig main img { width: 100%; border-radius: 14px; }
+.dig figcaption { margin-top: 10px; color: #E3C9AE; font-size: 16px; font-weight: 700; }
+.dig-row { display: grid; grid-template-columns: 3fr 2fr; gap: 28px 48px; align-items: center; margin-bottom: 64px; }
+.dig-row h2 { margin-bottom: 14px; color: var(--gold); }
+.dig-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; }
+.dig-features h2 { margin-bottom: 16px; }
+.dig-features img { aspect-ratio: 3 / 1; object-fit: cover; }
+.dig footer { padding-top: 48px; background: #360F0E; }
+@media (min-width: 761px) { .flip > img { order: 1; } .flip { grid-template-columns: 2fr 3fr; } }
+@media (max-width: 760px) { .dig-row, .dig-features { grid-template-columns: minmax(0, 1fr); } }
 
 .lost { min-height: 100vh; display: grid; place-items: center; background: var(--night); color: var(--cream); text-align: center; }
 .lost main { padding: 40px 24px; display: grid; justify-items: center; gap: 20px; }

@@ -30,6 +30,10 @@ The card goes in `.cards`:
 
 Put the picture in `images/`, about 1100 pixels wide. Leave the button out until there is somewhere to send people.
 
-A game that is announced before it has a picture uses `<article class="card soon">`: the string lights, the name, and one short line. When it has a picture and a pitch, replace that card with the one above and keep its `id`. Digsaster uses this card.
+A game that is announced before it has a picture uses `<article class="card soon">`: the string lights, the name, and one short line. When it has a picture and a pitch, replace that card with the one above and keep its `id`.
 
 To remove a game, delete its plank and its card. The cards rearrange themselves for two to five games. The meta description and the About text also name the studio's games, so check them after any change.
+
+## Game pages
+
+Digsaster has its own page in `digsaster/index.html`, opened by the button on its card. Its pictures are `images/digsaster-*`, and its styles are the `.dig` rules in `styles.css`. The page is listed in `sitemap.xml`.
