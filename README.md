@@ -7,11 +7,29 @@ The Trailer Made Games website: plain HTML and CSS with no build step, hosted on
 
 Each game appears twice in `index.html`: a plank in `.signpost` and an `<article class="card">` in `.cards`. The plank's `href` must match the card's `id`.
 
-To replace a placeholder:
+To add a game, copy these two pieces and change the id, name, picture, alt text, and pitch.
 
-1. Rename the plank and the card's `id`, title, and pitch.
-2. Put the game's picture in `images/` (about 1100 pixels wide) and point the card's `<img>` at it, with alt text.
-3. Remove `camper camper-2` (or 3, 4, 5) from the card's art so the picture fills it.
-4. Add a button when there is somewhere to send people: `<a class="button red" href="...">Watch on YouTube</a>`.
+The plank goes in `.signpost`:
 
-To remove a game, delete its plank and its card. The cards rearrange themselves for two to five games.
+```html
+<a href="#game-id">Game name</a>
+```
+
+The card goes in `.cards`:
+
+```html
+<article class="card" id="game-id">
+  <div class="card-art"><img src="images/game-picture.webp" alt="What the picture shows." width="1100" height="619"></div>
+  <div class="card-body">
+    <h3>Game name</h3>
+    <p>One or two sentences about the game.</p>
+    <a class="button red" href="https://...">Button text</a>
+  </div>
+</article>
+```
+
+Put the picture in `images/`, about 1100 pixels wide. Leave the button out until there is somewhere to send people.
+
+A game that is announced before it has a picture uses `<article class="card soon">`: the string lights, the name, and one short line. When it has a picture and a pitch, replace that card with the one above and keep its `id`. Digsaster uses this card.
+
+To remove a game, delete its plank and its card. The cards rearrange themselves for two to five games. The meta description and the About text also name the studio's games, so check them after any change.
