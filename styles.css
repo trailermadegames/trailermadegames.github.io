@@ -1,0 +1,125 @@
+/* All styles for trailermadegames.com: the dusk campsite, signpost, game cards, and footer. */
+:root {
+  --ink: #3B2320;
+  --cream: #FBEFD5;
+  --red: #B93E27;
+  --gold: #F5B841;
+  --teal: #2C5F63;
+  --night: #1F4650;
+  --grass: #557A42;
+  --pine: #28564A;
+  --wood: #8A5636;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grass); color: var(--ink); font-family: Nunito, system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+h2, h3 { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; line-height: 1.1; }
+h2 { font-size: clamp(32px, 3.6vw, 44px); }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+.card :focus-visible, .about :focus-visible { outline-color: var(--teal); }
+section:focus { outline: none; }
+
+.keep { white-space: nowrap; }
+.inner, .games { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 12px 18px; background: var(--cream); color: var(--ink); font-weight: 700; border-radius: 8px; }
+.skip:focus { top: 16px; }
+
+.button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border: 4px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none; }
+.gold { background: var(--gold); color: var(--ink); }
+.red { background: var(--red); color: var(--cream); }
+.gold:hover { background: #FFCB62; }
+.red:hover { background: #9F321D; }
+
+.hero { background: linear-gradient(0deg, var(--grass) 60px, var(--night) 60px); color: var(--cream); padding-top: 18px; text-align: center; }
+.menu { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 0 16px; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(9px, 1.4vw, 18px); font-weight: 700; font-size: 17px; text-decoration: none; }
+.menu a:hover { color: var(--gold); }
+.hero h1 { width: min(560px, 82%); margin: 22px auto 0; }
+.hero h1 img { width: 100%; }
+.tagline { margin: 18px auto 24px; padding: 0 24px; font: 500 clamp(21px, 2.2vw, 27px)/1.35 Fredoka, system-ui, sans-serif; text-wrap: balance; }
+.hero .button { position: relative; z-index: 1; }
+.scene { position: relative; margin-top: -70px; }
+.scene > img { width: 100%; clip-path: inset(0 0 6px); }
+
+.signpost { position: absolute; left: 7%; bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 16px 0 74px; transform-origin: 0 100%; }
+.signpost::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 22px; margin-left: -11px; background: var(--wood); border: 4px solid var(--ink); border-radius: 8px; }
+.signpost a { position: relative; display: flex; align-items: center; justify-content: center; min-width: 190px; min-height: 46px; padding: 0 16px; border: 4px solid var(--ink); border-radius: 9px; color: var(--cream); font: 600 20px Fredoka, system-ui, sans-serif; text-decoration: none; transition: transform .15s ease; }
+.signpost a:nth-child(5n + 1) { background: var(--red); min-width: 206px; transform: rotate(-3deg); }
+.signpost a:nth-child(5n + 2) { background: var(--teal); transform: rotate(2deg); }
+.signpost a:nth-child(5n + 3) { background: var(--wood); min-width: 200px; transform: rotate(-2deg); }
+.signpost a:nth-child(5n + 4) { background: #6A4C7D; min-width: 182px; transform: rotate(3deg); }
+.signpost a:nth-child(5n + 5) { background: #A3521D; transform: rotate(-1.5deg); }
+.signpost a:hover, .signpost a:focus-visible { transform: rotate(0) scale(1.05); }
+@media (min-width: 1500px) { .signpost { transform: scale(1.3); } }
+
+.games { padding-top: 26px; padding-bottom: 76px; }
+.games h2 { margin-bottom: 28px; color: var(--cream); font-size: clamp(36px, 4.2vw, 52px); }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; }
+.card { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; background: var(--cream); border: 6px solid var(--ink); border-radius: 28px; scroll-margin-top: 24px; }
+@media (min-width: 901px) {
+  .card:first-child:nth-last-child(2), .card:first-child:nth-last-child(2) ~ .card,
+  .card:first-child:nth-last-child(4), .card:first-child:nth-last-child(4) ~ .card,
+  .card:first-child:nth-last-child(5), .card:first-child:nth-last-child(5) + .card { grid-column: span 3; }
+}
+.card:target { box-shadow: 0 0 0 6px var(--gold); }
+.card-art { height: 250px; border-bottom: 6px solid var(--ink); overflow: hidden; }
+.card-art img { width: 100%; height: 100%; object-fit: cover; }
+.camper { display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(0deg, var(--grass) 25%, var(--sky) 25%); }
+.camper img { width: auto; height: 235px; margin-bottom: 12px; filter: var(--paint); }
+.camper-2 { --sky: #8FB7B0; --paint: hue-rotate(165deg) saturate(.7); }
+.camper-3 { --sky: #D9C27A; --paint: hue-rotate(75deg) saturate(.75); }
+.camper-4 { --sky: #B9A3C9; --paint: hue-rotate(245deg) saturate(.65); }
+.camper-5 { --sky: #E3A07C; --paint: hue-rotate(35deg); }
+.card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 26px 28px 30px; }
+.card h3 { font-size: 30px; }
+.card p { font-size: 18.5px; line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+.card .button { margin-top: auto; }
+
+.trailers { background: var(--pine); padding: 64px 0 76px; }
+.trailers h2 { margin-bottom: 28px; color: var(--cream); }
+.videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 26px; }
+.video { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--cream); border: 5px solid var(--ink); border-radius: 22px; text-decoration: none; }
+.video img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 5px solid var(--ink); }
+.video:hover .video-text { color: var(--red); }
+.video-text { display: grid; gap: 6px; padding: 16px 20px 22px; font-size: 19px; line-height: 1.35; font-weight: 700; }
+.tag { color: var(--red); font-size: 16px; font-weight: 800; }
+
+.about { background: var(--cream); padding: 64px 0; }
+.about .inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px 60px; align-items: center; }
+.about img { width: min(100%, 400px); margin: 0 auto; }
+.about h2 { margin-bottom: 14px; }
+.about p { font-size: 20px; line-height: 1.6; font-weight: 500; }
+
+footer { background: var(--night); color: var(--cream); padding-bottom: 44px; text-align: center; }
+.lights { width: 100%; }
+footer h2 { margin: 4px 0 20px; font-size: 34px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 24px; }
+.social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: var(--cream); color: var(--ink); border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; }
+.social a:hover { background: var(--gold); }
+
+.lost { min-height: 100vh; display: grid; place-items: center; background: var(--night); color: var(--cream); text-align: center; }
+.lost main { padding: 40px 24px; display: grid; justify-items: center; gap: 20px; }
+.lost img { width: min(420px, 82vw); }
+.lost h1 { font: 700 clamp(30px, 5vw, 46px)/1.1 Fredoka, system-ui, sans-serif; }
+.lost p { font-size: 20px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .signpost { display: none; }
+  .card { grid-column: span 3; }
+  .card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .cards .card, .cards .card:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .scene { margin-top: -56px; }
+  .scene > img { height: 430px; object-fit: cover; object-position: 82% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .signpost a { transition: none; }
+}
